@@ -1,0 +1,15 @@
+{
+  "age": 52,
+  "sex": "Male",
+  "cp": "asymptomatic",
+  "trestbps": 130,
+  "chol": 240,
+  "fbs": "False",
+  "restecg": "normal",
+  "thalch": 150,
+  "exang": "False",
+  "oldpeak": 1.0,
+  "slope": "flat",
+  "ca": 0,
+  "thal": "normal"
+}

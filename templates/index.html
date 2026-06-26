@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home | HeartAI{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text fade-in">
+        <p class="tag">Machine Learning Healthcare Project</p>
+        <h1>Heart Disease Prediction AI Dashboard</h1>
+        <p class="subtitle">A clean Flask web app that predicts heart disease risk and visualizes model performance using accuracy, recall, ROC curve and feature importance.</p>
+        <div class="hero-actions">
+            <a href="/predict" class="btn primary">Predict Now</a>
+            <a href="/dashboard" class="btn secondary">View Dashboard</a>
+        </div>
+    </div>
+    <div class="hero-card fade-in delay">
+        <div class="pulse">❤</div>
+        <h2>{{ (metrics.accuracy * 100)|round(1) if metrics.accuracy else '--' }}%</h2>
+        <p>Best Model Accuracy</p>
+        <div class="mini-row"><span>Best Model</span><strong>{{ metrics.best_model or 'Run train.py' }}</strong></div>
+        <div class="mini-row"><span>Dataset Rows</span><strong>{{ metrics.dataset_rows or '--' }}</strong></div>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card"><span>Accuracy</span><strong>{{ (metrics.accuracy * 100)|round(2) if metrics.accuracy else '--' }}%</strong></div>
+    <div class="stat-card"><span>Precision</span><strong>{{ (metrics.precision * 100)|round(2) if metrics.precision else '--' }}%</strong></div>
+    <div class="stat-card"><span>Recall</span><strong>{{ (metrics.recall * 100)|round(2) if metrics.recall else '--' }}%</strong></div>
+    <div class="stat-card"><span>F1 Score</span><strong>{{ (metrics.f1_score * 100)|round(2) if metrics.f1_score else '--' }}%</strong></div>
+</section>
+
+<section class="content-card">
+    <h2>Project Workflow</h2>
+    <div class="workflow">
+        <div><b>1</b><span>Load Dataset</span></div>
+        <div><b>2</b><span>Preprocess Data</span></div>
+        <div><b>3</b><span>Train Models</span></div>
+        <div><b>4</b><span>Predict Risk</span></div>
+    </div>
+</section>
+{% endblock %}

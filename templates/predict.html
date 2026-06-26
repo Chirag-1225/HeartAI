@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Predict | HeartAI{% endblock %}
+{% block content %}
+<section class="page-header">
+    <p class="tag">Risk Prediction</p>
+    <h1>Patient Heart Risk Form</h1>
+    <p>Enter patient medical details and get instant ML prediction.</p>
+</section>
+
+<section class="prediction-layout">
+    <form class="prediction-form" method="POST" action="/predict">
+        {% for name, field in fields.items() %}
+        <label>
+            <span>{{ field.label }}</span>
+            {% if field.type == 'select' %}
+                <select name="{{ name }}">
+                    {% for option in field.options %}
+                        <option value="{{ option }}" {% if option == field.default %}selected{% endif %}>{{ option }}</option>
+                    {% endfor %}
+                </select>
+            {% else %}
+                <input type="{{ field.type }}" name="{{ name }}" value="{{ field.default }}" step="{{ field.step or '1' }}" required>
+            {% endif %}
+        </label>
+        {% endfor %}
+        <button type="submit" class="btn primary full">Predict Risk</button>
+    </form>
+
+    <div class="result-panel">
+        {% if result %}
+            {% if result.error %}
+                <div class="result-card error"><h2>Error</h2><p>{{ result.error }}</p></div>
+            {% else %}
+                <div class="result-card {% if result.prediction == 1 %}danger{% else %}safe{% endif %}">
+                    <div class="result-icon">{% if result.prediction == 1 %}⚠{% else %}✓{% endif %}</div>
+                    <h2>{{ result.risk_level }}</h2>
+                    <p>{{ result.message }}</p>
+                    <div class="probability"><span>Probability</span><strong>{{ result.probability }}%</strong></div>
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-result">
+                <div>❤</div>
+                <h2>Prediction result will appear here</h2>
+                <p>Fill the form and click Predict Risk.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

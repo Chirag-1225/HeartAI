@@ -1,0 +1,47 @@
+{
+    "accuracy": 0.8586956521739131,
+    "precision": 0.8518518518518519,
+    "recall": 0.9019607843137255,
+    "f1_score": 0.8761904761904762,
+    "roc_auc": 0.9163079866092779,
+    "best_model": "SVM",
+    "dataset_rows": 920,
+    "features_used": [
+        "age",
+        "trestbps",
+        "chol",
+        "thalch",
+        "oldpeak",
+        "ca",
+        "sex",
+        "cp",
+        "fbs",
+        "restecg",
+        "exang",
+        "slope",
+        "thal"
+    ],
+    "all_models": {
+        "Logistic Regression": {
+            "accuracy": 0.842391304347826,
+            "precision": 0.8411214953271028,
+            "recall": 0.8823529411764706,
+            "f1_score": 0.861244019138756,
+            "roc_auc": 0.9035150645624103
+        },
+        "Random Forest": {
+            "accuracy": 0.8532608695652174,
+            "precision": 0.8640776699029126,
+            "recall": 0.8725490196078431,
+            "f1_score": 0.8682926829268293,
+            "roc_auc": 0.9223457675753228
+        },
+        "SVM": {
+            "accuracy": 0.8586956521739131,
+            "precision": 0.8518518518518519,
+            "recall": 0.9019607843137255,
+            "f1_score": 0.8761904761904762,
+            "roc_auc": 0.9163079866092779
+        }
+    }
+}

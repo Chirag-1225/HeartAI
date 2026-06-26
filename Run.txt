@@ -1,0 +1,12 @@
+First time run:-
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python train.py
+python app.py
+http://127.0.0.1:5000
+
+second time run:-
+venv\Scripts\activate
+python app.py
+http://127.0.0.1:5000

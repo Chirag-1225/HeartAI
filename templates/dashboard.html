@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | HeartAI{% endblock %}
+{% block content %}
+<section class="page-header">
+    <p class="tag">Model Analytics</p>
+    <h1>Performance Dashboard</h1>
+    <p>Visual report of the trained machine learning model.</p>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card"><span>Best Model</span><strong>{{ metrics.best_model or '--' }}</strong></div>
+    <div class="stat-card"><span>Accuracy</span><strong>{{ (metrics.accuracy * 100)|round(2) if metrics.accuracy else '--' }}%</strong></div>
+    <div class="stat-card"><span>Recall</span><strong>{{ (metrics.recall * 100)|round(2) if metrics.recall else '--' }}%</strong></div>
+    <div class="stat-card"><span>ROC-AUC</span><strong>{{ (metrics.roc_auc * 100)|round(2) if metrics.roc_auc else '--' }}%</strong></div>
+</section>
+
+<section class="graph-grid">
+    <div class="graph-card"><h3>Best Model Performance</h3><img src="{{ url_for('static', filename='graphs/accuracy.png') }}" alt="Accuracy graph"></div>
+    <div class="graph-card"><h3>Model Comparison</h3><img src="{{ url_for('static', filename='graphs/model_comparison.png') }}" alt="Model comparison graph"></div>
+    <div class="graph-card"><h3>Confusion Matrix</h3><img src="{{ url_for('static', filename='graphs/confusion_matrix.png') }}" alt="Confusion matrix"></div>
+    <div class="graph-card"><h3>ROC Curve</h3><img src="{{ url_for('static', filename='graphs/roc_curve.png') }}" alt="ROC curve"></div>
+    <div class="graph-card wide"><h3>Feature Importance</h3><img src="{{ url_for('static', filename='graphs/feature_importance.png') }}" alt="Feature importance"></div>
+</section>
+{% endblock %}
